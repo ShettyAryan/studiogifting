@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-playfair: "Playfair Display", Georgia, serif;
+    --font-inter: "Inter", system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-charcoal bg-[#FAF9F6];
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply rounded-none outline-none;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply ring-0 border-primary;
+  }
+}
+
+@layer components {
+  /* group must be applied directly in JSX, not via @apply */
+  .product-card {
+    @apply bg-[#FDFCF9] p-4 flex flex-col relative cursor-pointer
+           transition-all duration-300 border-2 border-transparent;
+  }
+  .product-card:hover {
+    @apply border-primary;
+  }
+  .product-card .add-btn {
+    @apply opacity-0 translate-y-2 transition-all duration-300;
+  }
+  .product-card:hover .add-btn {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-warm-cream px-8 py-4 text-[12px] font-bold
+           tracking-[0.15em] uppercase hover:opacity-90 transition-all
+           active:scale-[0.98];
+  }
+
+  .btn-outline-cream {
+    @apply border border-warm-cream text-warm-cream px-10 py-5 font-bold
+           tracking-[0.2em] text-[12px] uppercase hover:bg-warm-cream
+           hover:text-deep-moss transition-all;
+  }
+
+  .nav-link {
+    @apply text-charcoal/80 hover:text-charcoal text-[13px] font-semibold
+           tracking-widest uppercase transition-colors;
+  }
+
+  .nav-link-active {
+    @apply text-charcoal text-[13px] font-semibold tracking-widest uppercase
+           border-b-2 border-primary pb-0.5;
+  }
+
+  .section-label {
+    @apply text-primary text-[10px] font-black tracking-[0.3em] uppercase mb-3;
+  }
+
+  .stat-number {
+    @apply text-charcoal text-3xl font-display italic;
+  }
+
+  .stat-label {
+    @apply text-charcoal/40 text-[10px] font-bold uppercase tracking-[0.25em];
+  }
+}
+
+/* Staggered fade-up animation helpers */
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 200ms; }
+.stagger-4 { animation-delay: 300ms; }
+.stagger-5 { animation-delay: 400ms; }
+.stagger-6 { animation-delay: 500ms; }
+
+/* Hide scrollbar for horizontal scroll areas (e.g. tabs) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: fadeUp 0.5s ease forwards;
+}
